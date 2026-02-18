@@ -8,13 +8,14 @@ interface MusicPlayerProps {
 const MusicPlayer: React.FC<MusicPlayerProps> = ({ isPlaying, activeTab }) => {
   const audioRef = useRef<HTMLAudioElement>(null);
 
-  // CONFIGURACIÓN DE MÚSICA (ARCHIVOS EN LA RAÍZ)
-  // Se asume extensión .mp3. Si son .wav u otro, cámbialo aquí.
+  // CONFIGURACIÓN DE MÚSICA LOCAL
+  // Usamos new URL para que Vite incluya los audios en el build de producción (Netlify)
+  // Como MusicPlayer está en 'components/', usamos '../' para buscar los audios en la carpeta superior (src/)
   const tracks = {
-    home: "/audio-gilbeny.mp3", // Usamos el de Gilbeny por defecto para Home, o cambia a "/home.mp3" si tienes uno
-    gilbeny: "/audio-gilbeny.mp4", 
-    anyari: "/audio-anyari.mp4", 
-    nayelin: "/audio-naye.mp4" 
+    home: new URL('../audio-gilbeny.mp3', import.meta.url).href, 
+    gilbeny: new URL('../audio-gilbeny.mp4', import.meta.url).href, 
+    anyari: new URL('../audio-anyari.mp4', import.meta.url).href, 
+    nayelin: new URL('../audio-naye.mp4', import.meta.url).href 
   };
 
   useEffect(() => {

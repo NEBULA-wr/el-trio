@@ -6,15 +6,23 @@ import FloatingHearts from './components/FloatingHearts';
 import MusicPlayer from './components/MusicPlayer';
 import Roulette from './components/Roulette';
 
-// ----- CONFIGURACIÓN DE ARCHIVOS -----
-// Las imágenes se cargan desde la raíz: /1.jpeg, /2.jpeg ... /22.jpeg
-// Si agregas videos, asegúrate de que terminen en .mp4
-const SHARED_PHOTOS = Array.from({ length: 22 }).map((_, i) => `/${i + 1}.jpeg`);
+// ----- GESTIÓN DE ASSETS (Imágenes Locales) -----
+// Función helper para cargar imágenes/videos locales y asegurar que Vite los incluya en el build.
+// Esto soluciona el problema de que no se vean en Netlify.
+const getAssetUrl = (filename: string) => {
+  return new URL(`./${filename}`, import.meta.url).href;
+};
+
+// Generamos las URLs para las 22 fotos principales
+const SHARED_PHOTOS = Array.from({ length: 22 }).map((_, i) => getAssetUrl(`${i + 1}.jpeg`));
 
 type TabType = 'home' | 'gilbeny' | 'anyari' | 'nayelin';
 
-// Helper para detectar si es video
-const isVideoFile = (src: string) => src.toLowerCase().endsWith('.mp4') || src.toLowerCase().endsWith('.webm');
+// Helper para detectar si es video (ahora revisa la extensión en la URL generada)
+const isVideoFile = (src: string) => {
+    const lower = src.toLowerCase();
+    return lower.includes('.mp4') || lower.includes('.webm');
+};
 
 // Componente Polaroid Mejorado (Soporta Videos)
 const Polaroid = ({ src, caption, rotate = 0, x = 0, y = 0, scale = 1, delay = 0, className="", zIndex=1 }: { src: string, caption?: string, rotate?: number, x?: number | string, y?: number | string, scale?: number, delay?: number, className?: string, zIndex?: number }) => (
@@ -144,34 +152,34 @@ const App: React.FC = () => {
 
                {/* PHOTO SCATTER - ROOT IMAGES */}
               <div className="absolute inset-0 w-full h-full overflow-hidden pointer-events-auto">
-                {/* Distribución de 22 imágenes en posiciones únicas (sin repetir las anteriores) */}
-                <Polaroid src="/1.jpeg"  rotate={-12} x="4%"  y="6%"  caption="2025"       delay={0.05} zIndex={5} />
-                <Polaroid src="/2.jpeg"  rotate={14}  x="14%" y="18%" caption="Risas"      delay={0.12} zIndex={6} />
-                <Polaroid src="/3.jpeg"  rotate={-8}  x="28%" y="8%"  caption="Locuras"    delay={0.18} zIndex={7} />
-                <Polaroid src="/4.jpeg"  rotate={22}  x="42%" y="12%" caption="Favs"       delay={0.24} zIndex={8} />
+                {/* Distribución de 22 imágenes usando getAssetUrl */}
+                <Polaroid src={getAssetUrl('1.jpeg')}  rotate={-12} x="4%"  y="6%"  caption="2025"       delay={0.05} zIndex={5} />
+                <Polaroid src={getAssetUrl('2.jpeg')}  rotate={14}  x="14%" y="18%" caption="Risas"      delay={0.12} zIndex={6} />
+                <Polaroid src={getAssetUrl('3.jpeg')}  rotate={-8}  x="28%" y="8%"  caption="Locuras"    delay={0.18} zIndex={7} />
+                <Polaroid src={getAssetUrl('4.jpeg')}  rotate={22}  x="42%" y="12%" caption="Favs"       delay={0.24} zIndex={8} />
 
-                <Polaroid src="/5.jpeg"  rotate={-20} x="58%" y="6%"  caption="Cumple"     delay={0.30} zIndex={6} />
-                <Polaroid src="/6.jpeg"  rotate={6}   x="74%" y="14%" caption="Comida"     delay={0.36} zIndex={7} />
-                <Polaroid src="/7.jpeg"  rotate={-10} x="88%" y="6%"  caption="Random"     delay={0.42} zIndex={9} />
-                <Polaroid src="/8.jpeg"  rotate={18}  x="92%" y="30%" caption="Fiesta"     delay={0.48} zIndex={8} />
+                <Polaroid src={getAssetUrl('5.jpeg')}  rotate={-20} x="58%" y="6%"  caption="Cumple"     delay={0.30} zIndex={6} />
+                <Polaroid src={getAssetUrl('6.jpeg')}  rotate={6}   x="74%" y="14%" caption="Comida"     delay={0.36} zIndex={7} />
+                <Polaroid src={getAssetUrl('7.jpeg')}  rotate={-10} x="88%" y="6%"  caption="Random"     delay={0.42} zIndex={9} />
+                <Polaroid src={getAssetUrl('8.jpeg')}  rotate={18}  x="92%" y="30%" caption="Fiesta"     delay={0.48} zIndex={8} />
 
-                <Polaroid src="/9.jpeg"  rotate={-6}  x="10%" y="36%" caption="Ayer"       delay={0.54} zIndex={4} />
-                <Polaroid src="/10.jpeg" rotate={11}  x="24%" y="28%" caption="Hoy"        delay={0.60} zIndex={5} />
-                <Polaroid src="/11.jpeg" rotate={-18} x="38%" y="44%" caption="Locas"      delay={0.66} zIndex={7} />
-                <Polaroid src="/12.jpeg" rotate={8}   x="52%" y="34%" caption="Cine"       delay={0.72} zIndex={6} />
+                <Polaroid src={getAssetUrl('9.jpeg')}  rotate={-6}  x="10%" y="36%" caption="Ayer"       delay={0.54} zIndex={4} />
+                <Polaroid src={getAssetUrl('10.jpeg')} rotate={11}  x="24%" y="28%" caption="Hoy"        delay={0.60} zIndex={5} />
+                <Polaroid src={getAssetUrl('11.jpeg')} rotate={-18} x="38%" y="44%" caption="Locas"      delay={0.66} zIndex={7} />
+                <Polaroid src={getAssetUrl('12.jpeg')} rotate={8}   x="52%" y="34%" caption="Cine"       delay={0.72} zIndex={6} />
 
-                <Polaroid src="/13.jpeg" rotate={-16} x="66%" y="46%" caption="Siempre"    delay={0.78} zIndex={8} />
-                <Polaroid src="/14.jpeg" rotate={4}   x="80%" y="36%" caption="Mongolas"   delay={0.84} zIndex={7} />
-                <Polaroid src="/15.jpeg" rotate={-26} x="6%"  y="64%" caption="Vibes"      delay={0.90} zIndex={6} />
-                <Polaroid src="/16.jpeg" rotate={26}  x="20%" y="62%" caption="TBT"        delay={0.96} zIndex={9} />
+                <Polaroid src={getAssetUrl('13.jpeg')} rotate={-16} x="66%" y="46%" caption="Siempre"    delay={0.78} zIndex={8} />
+                <Polaroid src={getAssetUrl('14.jpeg')} rotate={4}   x="80%" y="36%" caption="Mongolas"   delay={0.84} zIndex={7} />
+                <Polaroid src={getAssetUrl('15.jpeg')} rotate={-26} x="6%"  y="64%" caption="Vibes"      delay={0.90} zIndex={6} />
+                <Polaroid src={getAssetUrl('16.jpeg')} rotate={26}  x="20%" y="62%" caption="TBT"        delay={0.96} zIndex={9} />
 
-                <Polaroid src="/11.jpeg" rotate={-14} x="34%" y="72%" caption="Recuerdos"  delay={1.02} zIndex={5} />
-                <Polaroid src="/16.jpeg" rotate={10}  x="48%" y="56%" caption="Magia"      delay={1.08} zIndex={6} />
-                <Polaroid src="/9.jpeg" rotate={-22} x="62%" y="72%" caption="Aventuras"  delay={1.14} zIndex={7} />
-                <Polaroid src="/10.jpeg" rotate={20}  x="76%" y="62%" caption="Noches"     delay={1.20} zIndex={8} />
+                <Polaroid src={getAssetUrl('11.jpeg')} rotate={-14} x="34%" y="72%" caption="Recuerdos"  delay={1.02} zIndex={5} />
+                <Polaroid src={getAssetUrl('16.jpeg')} rotate={10}  x="48%" y="56%" caption="Magia"      delay={1.08} zIndex={6} />
+                <Polaroid src={getAssetUrl('9.jpeg')} rotate={-22} x="62%" y="72%" caption="Aventuras"  delay={1.14} zIndex={7} />
+                <Polaroid src={getAssetUrl('10.jpeg')} rotate={20}  x="76%" y="62%" caption="Noches"     delay={1.20} zIndex={8} />
 
-                <Polaroid src="/6.jpeg" rotate={-9}  x="88%" y="78%" caption="Sonrisas"   delay={1.26} zIndex={6} />
-                <Polaroid src="/2.jpeg" rotate={12}  x="50%" y="82%" caption="Siempre+"    delay={1.32} zIndex={9} />
+                <Polaroid src={getAssetUrl('6.jpeg')} rotate={-9}  x="88%" y="78%" caption="Sonrisas"   delay={1.26} zIndex={6} />
+                <Polaroid src={getAssetUrl('2.jpeg')} rotate={12}  x="50%" y="82%" caption="Siempre+"    delay={1.32} zIndex={9} />
               </div>
 
               <div className="fixed bottom-10 left-4 md:left-10 z-[60] scale-75 md:scale-100 origin-bottom-left">
@@ -244,11 +252,11 @@ const App: React.FC = () => {
                           <div className="w-12 h-12 bg-sky-100 rounded-full flex items-center justify-center text-sky-600 group-hover:scale-110 transition-transform"><BookOpen /></div>
                       </div>
                       <div className="grid grid-cols-3 gap-4">
-                          {/* Usamos las primeras 6 imágenes como ejemplo */}
+                          {/* Usamos imágenes usando getAssetUrl */}
                           {[17,18,19,20,21,22].map(i => (
                               <div key={i} className="aspect-[2/3] bg-gradient-to-br from-sky-50 to-white rounded-xl overflow-hidden shadow-sm border border-white hover:shadow-md hover:-translate-y-1 transition-all duration-300">
                                   <img 
-                                    src={`/${i}.jpeg`} 
+                                    src={getAssetUrl(`${i}.jpeg`)} 
                                     className="w-full h-full object-cover opacity-90 hover:opacity-100 mix-blend-multiply" 
                                     alt="Book" 
                                     onError={(e) => { (e.target as HTMLImageElement).src = `https://picsum.photos/id/${220+i}/200/300`; }}
@@ -294,7 +302,7 @@ const App: React.FC = () => {
                                <div className="absolute inset-0 bg-gradient-to-tr from-sky-400 to-purple-400 rounded-2xl transform rotate-3 scale-[1.02] opacity-50 blur-sm"></div>
                                <div className="bg-white p-2 shadow-xl rounded-2xl relative transform hover:rotate-0 transition-transform duration-500">
                                    <img 
-                                      src="/23.jpeg" 
+                                      src={getAssetUrl('23.jpeg')} 
                                       className="w-full rounded-xl grayscale-[10%] hover:grayscale-0 transition-all" 
                                       alt="Memory" 
                                       onError={(e) => { (e.target as HTMLImageElement).src = 'https://picsum.photos/id/338/600/600'; }}
@@ -366,7 +374,7 @@ const App: React.FC = () => {
                       <div className="w-full md:w-1/2 flex justify-center relative">
                           <div className="relative bg-white p-2 pb-10 shadow-2xl rotate-2 w-64 md:w-80">
                               <img 
-                                src="/29.jpeg" 
+                                src={getAssetUrl('29.jpeg')} 
                                 className="w-full h-auto object-cover grayscale-[20%]" 
                                 alt="Anyari" 
                                 onError={(e) => { (e.target as HTMLImageElement).src = 'https://picsum.photos/id/349/500/600'; }}
@@ -391,11 +399,11 @@ const App: React.FC = () => {
                       <div className="flex whitespace-nowrap animate-marquee items-center">
                           {[...Array(2)].map((_, loopIdx) => (
                               <div key={loopIdx} className="flex gap-8 mx-4">
-                                  {/* Usamos imágenes del 9 al 16 repetidas */}
+                                  {/* Usamos imágenes del 24 al 33 repetidas */}
                                   {[24,25,26,27,28,30,31,32,33].map((i) => (
                                       <div key={i} className="w-72 h-96 flex-shrink-0 bg-white p-3 pb-12 rounded-sm shadow-[0_0_20px_rgba(255,255,255,0.1)] transform hover:scale-105 transition-transform duration-300 relative">
                                           <img 
-                                            src={`/${i}.jpeg`} 
+                                            src={getAssetUrl(`${i}.jpeg`)} 
                                             className="w-full h-full object-cover filter sepia-[0.3]" 
                                             alt="Recuerdo" 
                                             onError={(e) => { (e.target as HTMLImageElement).src = `https://picsum.photos/id/${150+i}/400/600`; }}
@@ -567,7 +575,7 @@ const App: React.FC = () => {
                       <div className="order-1 md:order-2 relative">
                           <div className="absolute inset-0 bg-purple-600 rotate-3 rounded-none opacity-20 z-0"></div>
                           <img 
-                             src="/12.jpeg" 
+                             src={getAssetUrl('12.jpeg')} 
                              className="relative z-10 w-full grayscale contrast-125 hover:grayscale-0 transition-all duration-700 shadow-2xl" 
                              alt="Portrait" 
                              onError={(e) => { (e.target as HTMLImageElement).src = 'https://picsum.photos/id/129/600/800'; }}
@@ -603,7 +611,7 @@ const App: React.FC = () => {
                        <div className="relative z-10 flex flex-col md:flex-row gap-8 bg-[#0a0a0a] border border-zinc-800 p-8">
                            <div className="md:w-1/3">
                                <img 
-                                 src="/3.jpeg" 
+                                 src={getAssetUrl('3.jpeg')} 
                                  className="w-full h-full object-cover filter grayscale" 
                                  alt="Memory" 
                                  onError={(e) => { (e.target as HTMLImageElement).src = 'https://picsum.photos/id/433/500/600'; }}
